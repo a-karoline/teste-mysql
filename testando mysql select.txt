@@ -1,0 +1,162 @@
+CREATE DATABASE IF NOT EXISTS cadastro
+DEFAULT CHARACTER SET utf8
+DEFAULT COLLATE utf8_general_ci;
+
+USE cadastro;
+
+CREATE TABLE cursos (
+  idcurso INT(11) NOT NULL,
+  nome VARCHAR(30) NOT NULL,
+  descricao TEXT,
+  carga INT(10) UNSIGNED,
+  totaulas INT(10) UNSIGNED,
+  ano YEAR,
+  PRIMARY KEY (idcurso)
+) DEFAULT CHARSET=utf8;
+
+
+INSERT INTO cursos VALUES 
+(1,'HTML5','Curso de HTML5',40,37,2014),
+(2,'Algoritmos','Lógica de programação',20,15,2014),
+(3,'Photoshop','Dicas de photoshop CC',10,8,2014),
+(4,'PHP','Curso de PHP para iniciantes',40,20,2015),
+(5,'Java','Introdução à linguagem JAVA',40,29,2015),
+(6,'MySQL','Bancos de dados MySQL',30,15,2016),
+(7,'Word','Curso completo de word',40,30,2016),
+(8,'Excel','Curso completo de Excel para iniciantes',30,25,2016),
+(9,'PowerPoint','Apresentações profissionais no PowerPoint',20,15,2015),
+(10,'JavaScript','Fundamentos de JavaScript para web',40,28,2017),
+(11,'Python','Programação com Python do zero',50,35,2018),
+(12,'C++','Introdução à linguagem C++',40,30,2017),
+(13,'Redes','Conceitos de redes de computadores',30,22,2016),
+(14,'Segurança','Segurança da informação e boas práticas',25,18,2019),
+(15,'Linux','Fundamentos do sistema Linux',35,27,2018),
+(16,'Mobile','Desenvolvimento de apps para Android',45,32,2020),
+(17,'UI/UX','Design de interface e experiência do usuário',30,20,2020),
+(18,'React','Desenvolvimento de interfaces com React.js',40,25,2021),
+(19,'Node.js','Backend com Node.js e Express',45,30,2021),
+(20,'Git e GitHub','Controle de versão com Git e colaboração no GitHub',20,12,2019),
+(21,'Scrum','Metodologia ágil com Scrum',15,10,2018),
+(22,'Figma','Design de interfaces com Figma',25,18,2020),
+(23,'Canva','Criação de materiais gráficos com Canva',15,10,2022),
+(24,'AWS','Fundamentos da Amazon Web Services',35,25,2021),
+(25,'Docker','Containerização de aplicações com Docker',30,20,2022),
+(26,'SEO','Otimização para motores de busca (SEO)',20,14,2020),
+(27,'Kotlin','Desenvolvimento Android com Kotlin',40,28,2022);
+
+
+
+CREATE TABLE IF NOT EXISTS pessoas (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(60) NOT NULL,
+  email VARCHAR(80) UNIQUE,
+  telefone VARCHAR(20),
+  profissao VARCHAR(40),
+  nascimento DATE,
+  sexo ENUM('F', 'M'),
+  nacionalidade VARCHAR(30) DEFAULT 'Brasil',
+  PRIMARY KEY (id)
+) DEFAULT CHARSET=utf8;
+
+
+INSERT INTO pessoas (nome, email, telefone, profissao, nascimento, sexo, nacionalidade) VALUES
+('Ana Beatriz Souza', 'ana.souza@email.com', '(11) 98765-4321', 'Professora', '1985-03-14', 'F', 'Brasil'),
+('Carlos Mendes Silva', 'carlos.mendes@email.com', '(21) 99654-7890', 'Engenheiro Civil', '1990-11-22', 'M', 'Brasil'),
+('Juliana Rocha Lima', 'juliana.rocha@email.com', '(31) 99123-4567', 'Designer Gráfico', '1992-07-08', 'F', 'Portugal'),
+('Miguel Torres Costa', 'miguel.torres@email.com', '(41) 99876-5432', 'Médico', '1980-01-30', 'M', 'Brasil'),
+('Fernanda Lima Alves', 'fernanda.lima@email.com', '(51) 99555-1234', 'Advogada', '1987-09-25', 'F', 'Brasil'),
+('Lucas Ferreira Dias', 'lucas.ferreira@email.com', '(11) 98888-1122', 'Desenvolvedor Backend', '1995-05-12', 'M', 'Brasil'),
+('Beatriz Ramos Nogueira', 'beatriz.ramos@email.com', '(85) 98777-2233', 'Arquiteta', '1989-04-03', 'F', 'Argentina'),
+('Ricardo Alves Prado', 'ricardo.alves@email.com', '(92) 99999-3344', 'Jornalista', '1984-08-19', 'M', 'Brasil'),
+('Patrícia Oliveira Moraes', 'patricia.oliveira@email.com', '(32) 99111-4455', 'Psicóloga', '1991-12-10', 'F', 'Brasil'),
+('André Costa Martins', 'andre.costa@email.com', '(62) 99888-5566', 'Chef de Cozinha', '1982-06-07', 'M', 'França'),
+('Mariana Tavares Pinto', 'mariana.tavares@email.com', '(27) 99666-6677', 'Bióloga', '1986-02-28', 'F', 'Brasil'),
+('Thiago Neves Cunha', 'thiago.neves@email.com', '(84) 99444-7788', 'Veterinário', '1993-07-19', 'M', 'Brasil'),
+('Isabela Martins Souza', 'isabela.martins@email.com', '(71) 99777-8899', 'Nutricionista', '1990-10-10', 'F', 'Brasil'),
+('Daniel Gomes Rocha', 'daniel.gomes@email.com', '(91) 99222-9900', 'Analista de Dados', '1996-12-01', 'M', 'Brasil'),
+('Lívia Monteiro Dias', 'livia.monteiro@email.com', '(83) 99333-1010', 'Engenheira Ambiental', '1988-05-15', 'F', 'Brasil'),
+('Henrique Lima Soares', 'henrique.lima@email.com', '(61) 99911-1212', 'Publicitário', '1994-03-22', 'M', 'Brasil'),
+('Camila Silva Freitas', 'camila.silva@email.com', '(35) 99822-2323', 'Enfermeira', '1983-01-17', 'F', 'Brasil'),
+('Pedro Henrique Ramos', 'pedro.ramos@email.com', '(19) 99444-3434', 'Piloto de Avião', '1981-09-09', 'M', 'Espanha'),
+('Gabriela Costa Lima', 'gabriela.costa@email.com', '(48) 99655-4545', 'Geóloga', '1987-11-30', 'F', 'Brasil'),
+('Rafael Teixeira Lopes', 'rafael.teixeira@email.com', '(38) 99776-5656', 'Fotógrafo', '1992-04-20', 'M', 'Brasil'),
+('Natália Fernandes Rocha', 'natalia.fernandes@email.com', '(43) 99567-6767', 'Produtora Cultural', '1989-06-25', 'F', 'Brasil'),
+('Felipe Duarte Almeida', 'felipe.duarte@email.com', '(45) 99456-7878', 'Programador Mobile', '1997-08-08', 'M', 'Brasil'),
+('Larissa Carvalho Souza', 'larissa.carvalho@email.com', '(65) 99345-8989', 'Atriz', '1991-12-12', 'F', 'Brasil'),
+('Bruno Machado Farias', 'bruno.machado@email.com', '(73) 99887-9090', 'Professor de História', '1986-07-07', 'M', 'Brasil'),
+('Renata Sales Dias', 'renata.sales@email.com', '(86) 99111-0101', 'Cientista de Dados', '1993-03-03', 'F', 'Brasil'),
+('Diego Barbosa Lima', 'diego.barbosa@email.com', '(93) 99664-1212', 'Economista', '1984-10-10', 'M', 'Chile'),
+('Tatiane Ribeiro Santos', 'tatiane.ribeiro@email.com', '(81) 99223-2323', 'Fisioterapeuta', '1990-02-02', 'F', 'Brasil'),
+('Eduardo Martins Pires', 'eduardo.martins@email.com', '(82) 99112-3434', 'Desenvolvedor Frontend', '1995-01-15', 'M', 'Brasil'),
+('Vanessa Cardoso Lima', 'vanessa.cardoso@email.com', '(31) 99333-4545', 'Artesã', '1982-08-18', 'F', 'Brasil'),
+('Igor Nascimento Lopes', 'igor.nascimento@email.com', '(41) 99772-5656', 'Engenheiro de Software', '1994-06-06', 'M', 'Brasil'),
+('Aline Moura Barreto', 'aline.moura@email.com', '(85) 99881-6767', 'Gerente de RH', '1988-10-22', 'F', 'Brasil'),
+('Leandro Guimarães Rocha', 'leandro.guimaraes@email.com', '(95) 99442-7878', 'Gestor de Projetos', '1981-12-01', 'M', 'Portugal'),
+('Flávia Almeida Dias', 'flavia.almeida@email.com', '(96) 99133-8989', 'Farmacêutica', '1996-05-09', 'F', 'Brasil'),
+('Otávio Silva Castro', 'otavio.silva@email.com', '(98) 99666-9090', 'Engenheiro Elétrico', '1987-04-04', 'M', 'Brasil'),
+('Raquel Barbosa Mendes', 'raquel.barbosa@email.com', '(99) 99555-1111', 'Psicóloga', '1992-09-09', 'F', 'Brasil'),
+('Vinícius Tavares Souza', 'vinicius.tavares@email.com', '(44) 99477-2222', 'Cineasta', '1990-06-15', 'M', 'Brasil'),
+('Sabrina Lopes Figueiredo', 'sabrina.lopes@email.com', '(24) 99778-3333', 'Dentista', '1985-10-25', 'F', 'Brasil'),
+('Rodrigo Santana Nunes', 'rodrigo.santana@email.com', '(34) 99299-4444', 'Consultor Financeiro', '1983-11-11', 'M', 'Brasil'),
+('Débora Neves Carvalho', 'debora.neves@email.com', '(28) 99339-5555', 'Professora de Inglês', '1989-01-01', 'F', 'Brasil'),
+('Marcelo Ferreira Lima', 'marcelo.ferreira@email.com', '(77) 99885-6666', 'Administrador', '1986-12-24', 'M', 'Brasil'),
+('Helena Batista Gomes', 'helena.batista@email.com', '(67) 99114-7777', 'Jornalista', '1991-09-19', 'F', 'Brasil'),
+('Fábio Costa Rocha', 'fabio.costa@email.com', '(88) 99444-8888', 'Ilustrador', '1984-03-03', 'M', 'Brasil');
+
+SELECT * FROM pessoas; -- exibe tudo
+
+SELECT * FROM pessoas -- exibe tudo pela ordem alfabetica dos nomes
+ORDER BY nome;
+
+SELECT * FROM pessoas
+ORDER BY nome DESC;  -- exibe tudo pela ordem alfabetica dos nomes de forma decrescente 
+
+SELECT nome, nacionalidade, email FROM pessoas      -- exibe apenas nome, nacionalidade, email pela ordem alfabetica dos nomes
+ORDER BY nome;  
+
+SELECT nome, profissao FROM pessoas      -- exibe apenas nome, profissao pela ordem do sexo e pelo nomes
+ORDER BY sexo, nome;  
+
+SELECT nome, telefone FROM pessoas      -- exibe apenas nome, profissao pela ordem do sexo e pelo nomes
+ORDER BY sexo, nome;  
+
+SELECT nome, telefone FROM pessoas      -- exibe apenas nome, telefone quando a nacionalidade for Portugal pela ordem do sexo e pelo nome 
+WHERE nacionalidade = 'Portugal'
+ORDER BY sexo, nome;  
+
+SELECT nome, profissao, nascimento FROM pessoas      -- exibe apenas nome, profissao, nasicmento quando o nascimento for a partir de 1990 pela ordem da profissao
+WHERE nascimento >= '1990-01-01'
+ORDER BY profissao;  
+
+SELECT id, nascimento FROM pessoas       -- exibe apenas id, nasicmento quando o nascimento for entre 1980 e 1990 pela ordem do nascimento
+WHERE nascimento BETWEEN '1980-01-01' AND  '1990-01-01'
+ORDER BY nascimento;  
+
+SELECT nome, nacionalidade FROM pessoas       
+WHERE nacionalidade IN ('Portugal','Chile')				-- exibe apenas nome, nacionalidade quando a nacionalidade for Portugal e Chile 
+ORDER BY id;  
+
+SELECT email, telefone FROM pessoas       -- exibe apenas email, telefone quando o sexo for diferente de feminino pela ordem de nascimento decrescente
+WHERE sexo <> 'F'
+ORDER BY nascimento DESC; 
+
+SELECT * FROM pessoas
+WHERE nacionalidade = 'Brasil' AND nascimento < '1985-01-01';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
